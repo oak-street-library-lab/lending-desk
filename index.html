@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Lending Desk - Oak Street Library (fictional)</title>
+  <style>
+    body { font-family: sans-serif; max-width: 600px; margin: 2rem auto; }
+    li { margin: 0.5rem 0; }
+    .out { color: #b00020; }
+    .in { color: #1b7f3b; }
+  </style>
+</head>
+<body>
+  <h1>Lending Desk</h1>
+  <p>Oak Street Library (fictional, practice only)</p>
+  <ul id="books"></ul>
+  <script>
+    const books = [
+      { title: "The Quiet Lighthouse", out: false },
+      { title: "Maps of Nowhere", out: true },
+      { title: "A Garden in Winter", out: false }
+    ];
+    function render() {
+      const list = document.getElementById("books");
+      list.innerHTML = "";
+      books.forEach((book, i) => {
+        const li = document.createElement("li");
+        const status = book.out ? "On loan" : "Available";
+        li.innerHTML = book.title + " - <span class='" + (book.out ? "out" : "in") + "'>" + status + "</span> ";
+        const btn = document.createElement("button");
+        btn.textContent = book.out ? "Return" : "Lend";
+        btn.onclick = () => { books[i].out = !books[i].out; render(); };
+        li.appendChild(btn);
+        list.appendChild(li);
+      });
+    }
+    render();
+  </script>
+</body>
+</html>
