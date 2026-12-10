@@ -15,11 +15,26 @@
   <p>Oak Street Library (fictional, practice only)</p>
   <ul id="books"></ul>
   <script>
-    const books = [
+    const STORAGE_KEY = "lendingDeskBooks";
+    const defaultBooks = [
       { title: "The Quiet Lighthouse", out: false },
       { title: "Maps of Nowhere", out: true },
       { title: "A Garden in Winter", out: false }
     ];
+    function loadBooks() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        return saved ? JSON.parse(saved) : defaultBooks;
+      } catch (e) {
+        return defaultBooks;
+      }
+    }
+    function saveBooks() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(books));
+      } catch (e) {}
+    }
+    const books = loadBooks();
     function render() {
       const list = document.getElementById("books");
       list.innerHTML = "";
@@ -29,7 +44,7 @@
         li.innerHTML = book.title + " - <span class='" + (book.out ? "out" : "in") + "'>" + status + "</span> ";
         const btn = document.createElement("button");
         btn.textContent = book.out ? "Return" : "Lend";
-        btn.onclick = () => { books[i].out = !books[i].out; render(); };
+        btn.onclick = () => { books[i].out = !books[i].out; saveBooks(); render(); };
         li.appendChild(btn);
         list.appendChild(li);
       });
